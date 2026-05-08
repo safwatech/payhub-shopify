@@ -1,0 +1,58 @@
+// PayHub Shopify app — minimal schema. Holds Shopify sessions and the
+// merchant's PayHub credentials + Shopify-order ↔ PayHub-paylink mapping.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:dev.sqlite"
+}
+
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean?  @default(false)
+  emailVerified Boolean?  @default(false)
+}
+
+// One row per installed shop. Created/updated by the admin config form.
+model PayhubConfig {
+  id                Int      @id @default(autoincrement())
+  shop              String   @unique
+  apiKey            String
+  webhookSecretHex  String
+  baseUrl           String   @default("https://app.payhub.ly")
+  defaultPsp        String?
+  expirySeconds     Int      @default(86400)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+// Tracks every paylink we mint so a `paylink.paid` webhook can find the
+// matching Shopify order and `orderMarkAsPaid` it.
+model PayLink {
+  id            String   @id            // PayHub paylink_id
+  shop          String
+  shopifyOrder  String                  // Shopify Order GID e.g. gid://shopify/Order/123
+  shopifyOrderName String?
+  amountMinor   Int
+  currency      String
+  url           String
+  shortToken    String
+  status        String   @default("active")  // active | paid | expired | cancelled
+  createdAt     DateTime @default(now())
+  paidAt        DateTime?
+}

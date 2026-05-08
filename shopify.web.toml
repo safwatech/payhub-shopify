@@ -1,0 +1,8 @@
+name = "payhub-shopify"
+roles = ["frontend", "backend"]
+webhooks_version = "2024-04"
+
+[commands]
+build = "npm run build"
+dev = "npm run dev"
+predev = "prisma migrate deploy"
