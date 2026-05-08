@@ -1,0 +1,22 @@
+name = "PayHub"
+client_id = ""
+application_url = "https://apps.payhub.ly"
+embedded = true
+
+[access_scopes]
+scopes = "write_payment_methods,read_orders,write_orders,read_customers"
+
+[auth]
+redirect_urls = [
+  "https://apps.payhub.ly/auth/callback",
+  "https://apps.payhub.ly/auth/shopify/callback",
+]
+
+[webhooks]
+api_version = "2024-04"
+
+[pos]
+embedded = false
+
+[build]
+include_config_on_deploy = true

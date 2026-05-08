@@ -1,0 +1,28 @@
+{
+  "name": "payhub-shopify",
+  "version": "0.1.0",
+  "description": "Official PayHub off-site payment app for Shopify.",
+  "license": "MIT",
+  "homepage": "https://payhub.ly",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "shopify app dev",
+    "build": "remix vite:build",
+    "deploy": "shopify app deploy",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@payhub/node": "^1.0.0",
+    "@shopify/app": "^3.50.0",
+    "@shopify/shopify-app-remix": "^2.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  }
+}
